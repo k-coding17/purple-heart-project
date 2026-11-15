@@ -8,7 +8,7 @@ export default function NewsletterSignup() {
 
   if (submitted) {
     return (
-      <p className="mt-8 text-sm font-semibold text-brand" role="status">
+      <p className="mt-8 text-sm font-semibold text-maple-light" role="status">
         Thank you for signing up.
       </p>
     );
@@ -33,11 +33,11 @@ export default function NewsletterSignup() {
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         placeholder="Email address"
-        className="w-full rounded-md border border-neutral-300 bg-white px-4 py-3 text-sm text-brand focus:outline-none focus:ring-2 focus:ring-brand"
+        className="w-full rounded-md border border-white/20 bg-white px-4 py-3 text-sm text-brand placeholder:text-brand-mid focus:outline-none focus:ring-2 focus:ring-maple"
       />
       <button
         type="submit"
-        className="shrink-0 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark transition-colors"
+        className="shrink-0 rounded-md bg-maple px-6 py-3 text-sm font-semibold text-brand-dark hover:bg-maple-light transition-colors"
       >
         Sign up
       </button>

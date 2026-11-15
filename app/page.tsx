@@ -135,6 +135,14 @@ const newsItems = [
   },
 ];
 
+/** Shared look for section headings on light backgrounds. */
+const sectionHeading =
+  "text-3xl font-semibold tracking-tight text-brand md:text-4xl";
+
+/** Text link with an arrow, used for secondary actions. */
+const arrowLink =
+  "inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline";
+
 function StoryPhoto({
   label,
   src,
@@ -144,7 +152,7 @@ function StoryPhoto({
 }) {
   return (
     <figure>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-md border border-dashed border-neutral-300 bg-brand-light">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-md border border-dashed border-brand-mid/30 bg-brand-light">
         {src ? (
           <Image
             src={src}
@@ -172,46 +180,56 @@ function StoryPhoto({
 export default function Home() {
   return (
     <>
-      {/* Hero — photo with overlaid text */}
-      <section className="relative min-h-[28rem] md:min-h-[34rem] overflow-hidden bg-brand-dark">
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-brand-dark">
         <Image
           src="/hero-workbench1.png"
           alt="Hand tools, wood shavings, and military memorabilia on a workbench"
           fill
-          priority
-          quality={90}
-          className="object-cover object-center"
+          preload
+          className="object-cover object-[58%_center] md:object-center"
           sizes="100vw"
         />
-        <div className="relative mx-auto flex min-h-[28rem] md:min-h-[34rem] max-w-7xl items-center px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-          <div className="max-w-lg md:max-w-md lg:max-w-lg">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-brand from-8% via-brand/65 to-transparent md:bg-gradient-to-r md:from-brand md:via-brand/70 md:to-transparent"
+        />
+        <div className="relative mx-auto flex min-h-[33rem] max-w-7xl items-end px-6 pb-12 pt-32 sm:px-8 md:min-h-[37rem] md:items-center md:py-20">
+          <div className="max-w-xl">
+            <span
+              aria-hidden="true"
+              className="mb-6 block h-1 w-14 rounded-full bg-maple"
+            />
+            <h1 className="text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Serving Combat-Wounded Veterans
             </h1>
-            <p className="mt-5 text-base md:text-lg text-white leading-relaxed max-w-md drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-white/90 md:text-lg">
               Empowering combat-wounded veterans through woodworking and
               community
             </p>
             <Link
               href="/programs#scholarship"
-              className="mt-8 inline-flex items-center rounded-full bg-white px-8 py-3 text-sm font-bold uppercase tracking-wide text-black hover:bg-white/90 transition-colors"
+              className="mt-8 inline-flex items-center gap-3 rounded-md bg-maple px-6 py-3.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-maple-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Apply Now
+              Apply Now <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-white border-b border-neutral-200 py-8 px-4 sm:px-6 lg:px-8">
-        <ul className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      {/* Credentials */}
+      <section className="border-b border-line bg-brand-light px-6 py-5 sm:px-8">
+        <ul className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-3 sm:gap-6">
           {credentials.map((item) => {
             const Icon = item.icon;
             return (
               <li key={item.label} className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-gold-light">
-                  <Icon className="text-gold h-5 w-5" strokeWidth={1.5} />
-                </span>
-                <span className="text-sm font-semibold text-brand leading-snug">
+                <Icon
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-accent"
+                  strokeWidth={1.5}
+                />
+                <span className="text-sm font-semibold leading-snug text-brand">
                   {item.label}
                 </span>
               </li>
@@ -220,90 +238,121 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Mission — WWP-style empowering block */}
-      <section className="bg-white py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-2xl md:text-4xl font-bold text-brand leading-tight">
-            What PHP Does
-          </h2>
-          <p className="mt-6 text-brand-mid leading-relaxed max-w-3xl mx-auto">
-            We introduce physically and mentally combat-wounded veterans, still
-            suffering from the negative effects of combat to the joy and peace
-            that can be found through the therapy of traditional hand tool
-            woodworking. We achieve this by providing combat-wounded veterans
-            with woodworking training, hand tools, workbenches, and a lifelong
-            community so they may find peace through craft and know they are
-            never alone or forgotten.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-            {journeyLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-gold font-semibold text-sm hover:underline underline-offset-4"
-              >
-                {link.label}
-              </Link>
-            ))}
+      {/* What PHP Does */}
+      <section className="bg-paper px-6 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-brand md:text-5xl">
+              What PHP Does
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-brand-mid md:text-lg">
+              We introduce physically and mentally combat-wounded veterans, still
+              suffering from the negative effects of combat to the joy and peace
+              that can be found through the therapy of traditional hand tool
+              woodworking. We achieve this by providing combat-wounded veterans
+              with woodworking training, hand tools, workbenches, and a lifelong
+              community so they may find peace through craft and know they are
+              never alone or forgotten.
+            </p>
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+              {journeyLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={arrowLink}>
+                    {link.label} <ArrowRight aria-hidden="true" size={14} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg bg-maple/45"
+            />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-brand-light">
+              <Image
+                src="/hero-workbench.png"
+                alt="Traditional hand tools arranged on a woodworking bench"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1280px) 545px, (min-width: 768px) 45vw, 100vw"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20 px-4 sm:px-6 lg:px-8 border-y border-neutral-200">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-2xl md:text-3xl font-bold text-brand">
+      {/* In Their Words */}
+      <section className="bg-brand-dark px-6 py-16 text-white sm:px-8 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
             In Their Words
           </h2>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((item) => (
-              <article
-                key={item.attribution}
-                className="flex flex-col rounded-md border border-neutral-200 bg-brand-light p-6"
-              >
-                <Quote
-                  className="text-gold mb-4 h-7 w-7 opacity-50"
-                  strokeWidth={1.5}
-                />
-                <blockquote className="flex-1 text-sm leading-relaxed text-brand">
-                  {item.quote}
-                </blockquote>
-                <footer className="mt-6 border-t border-neutral-300 pt-4 text-sm font-semibold text-gold">
-                  {item.attribution}
-                </footer>
-              </article>
-            ))}
+          <div className="mt-10 grid gap-10 md:grid-cols-[1.3fr_1fr] md:gap-14 lg:gap-20">
+            <figure className="border-l-2 border-maple pl-5 md:pl-7">
+              <Quote
+                aria-hidden="true"
+                className="mb-4 h-7 w-7 text-maple"
+                strokeWidth={1.5}
+              />
+              <blockquote className="font-serif text-2xl leading-snug md:text-[1.75rem]">
+                {testimonials[0].quote}
+              </blockquote>
+              <figcaption className="mt-5 text-sm font-semibold text-maple-light">
+                {testimonials[0].attribution}
+              </figcaption>
+            </figure>
+            <div className="grid gap-6">
+              {testimonials.slice(1).map((item) => (
+                <figure
+                  key={item.attribution}
+                  className="border-t border-white/20 pt-4"
+                >
+                  <blockquote className="text-sm leading-relaxed text-white/85">
+                    {item.quote}
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm font-semibold text-maple-light">
+                    {item.attribution}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-brand-dark py-14 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-10 text-center">
+      {/* Numbers */}
+      <section className="bg-brand-light px-6 py-14 sm:px-8 md:py-16">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-10 text-center sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-brand/10">
           <div>
-            <p className="text-5xl md:text-6xl font-bold text-white">260</p>
-            <p className="mt-3 text-white font-semibold">
+            <p className="font-serif text-6xl font-semibold text-accent md:text-7xl">
+              260
+            </p>
+            <p className="mt-3 font-semibold text-brand">
               Combat-wounded Veterans
             </p>
-            <p className="mt-1 text-sm text-white/70">Served since 2026</p>
+            <p className="mt-1 text-sm text-brand-mid">Served since 2026</p>
           </div>
           <div>
-            <p className="text-5xl md:text-6xl font-bold text-white">42</p>
-            <p className="mt-3 text-white font-semibold">PHP Scholarships</p>
-            <p className="mt-1 text-sm text-white/70">Awarded Annually</p>
+            <p className="font-serif text-6xl font-semibold text-accent md:text-7xl">
+              42
+            </p>
+            <p className="mt-3 font-semibold text-brand">PHP Scholarships</p>
+            <p className="mt-1 text-sm text-brand-mid">Awarded Annually</p>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20 border-b border-neutral-200">
-        <h2 className="px-4 text-center text-2xl md:text-3xl font-bold text-brand">
-          Who We Serve
-        </h2>
+      {/* Who We Serve */}
+      <section className="bg-paper py-16 md:py-24">
+        <h2 className={`px-6 text-center ${sectionHeading}`}>Who We Serve</h2>
         <div className="story-marquee relative mt-10">
           <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-paper to-transparent sm:w-28"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-paper to-transparent sm:w-28"
             aria-hidden="true"
           />
           <ul
@@ -320,7 +369,7 @@ export default function Home() {
                   }`}
                   aria-hidden={decorative || undefined}
                 >
-                  <article className="h-full rounded-md border border-neutral-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md">
+                  <article className="h-full rounded-lg border border-line bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md">
                     <div className="grid grid-cols-2 gap-3">
                       <StoryPhoto label="Before" src={story.beforeSrc} />
                       <StoryPhoto label="After" src={story.afterSrc} />
@@ -334,39 +383,34 @@ export default function Home() {
             })}
           </ul>
         </div>
-        <div className="mt-8 px-4 text-center">
-          <Link
-            href="/gallery#wall-of-heroes"
-            className="inline-flex text-gold font-semibold text-sm hover:underline underline-offset-4"
-          >
+        <div className="mt-8 px-6 text-center">
+          <Link href="/gallery#wall-of-heroes" className={arrowLink}>
             Click here to see our Wall of Heroes we have served
           </Link>
         </div>
       </section>
 
-      {/* How We Help */}
-      <section className="bg-white py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-brand">
-              What Veterans Find Here
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* What Veterans Find Here — the one purpleheart band on the page */}
+      <section className="bg-accent-deep px-6 py-16 text-white sm:px-8 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            What Veterans Find Here
+          </h2>
+          <div className="mt-12 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
             {highlights.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="border border-neutral-200 rounded-md p-8"
+                  className="md:px-8 md:first:pl-0 md:last:pr-0"
                 >
-                  <div className="w-10 h-10 rounded-md bg-gold-light flex items-center justify-center mb-5">
-                    <Icon className="text-gold w-5 h-5" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="text-lg font-semibold text-brand mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-brand-mid leading-relaxed text-sm">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-7 w-7 text-maple"
+                    strokeWidth={1.5}
+                  />
+                  <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-[0.9375rem]">
                     {item.description}
                   </p>
                 </div>
@@ -377,66 +421,71 @@ export default function Home() {
       </section>
 
       {/* What's New */}
-      <section className="bg-brand-light py-16 md:py-20 px-4 sm:px-6 lg:px-8 border-y border-neutral-200">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-brand">
-              What&apos;s New at PHP
-            </h2>
-            <Link
-              href="/news"
-              className="text-gold font-semibold text-sm hover:underline underline-offset-4 shrink-0"
-            >
-              View all news
+      <section className="bg-paper px-6 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
+          <div>
+            <h2 className={sectionHeading}>What&apos;s New at PHP</h2>
+            <Link href="/news" className={`mt-4 ${arrowLink}`}>
+              View all news <ArrowRight aria-hidden="true" size={14} />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ul className="border-b border-line">
             {newsItems.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="bg-white border border-neutral-200 rounded-md p-6 hover:border-gold transition-colors group"
-              >
-                <p className="text-xs text-brand-mid uppercase tracking-wide">
-                  {item.date}
-                </p>
-                <h3 className="mt-2 text-brand font-semibold leading-snug group-hover:text-gold transition-colors">
-                  {item.title}
-                </h3>
-                <span className="mt-4 inline-flex items-center gap-1 text-gold text-sm font-semibold">
-                  Read more <ArrowRight size={14} />
-                </span>
-              </Link>
+              <li key={item.title} className="border-t border-line">
+                <Link
+                  href={item.href}
+                  className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-8"
+                >
+                  <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-brand-mid sm:w-36">
+                    {item.date}
+                  </span>
+                  <span className="flex-1 text-lg font-semibold leading-snug text-brand transition-colors group-hover:text-accent">
+                    {item.title}
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={16}
+                    className="hidden shrink-0 self-center text-accent transition-transform group-hover:translate-x-1 sm:block"
+                  />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="bg-brand-light py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-2xl md:text-3xl font-bold text-brand">
+      {/* How You Can Help */}
+      <section className="bg-brand-light px-6 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <h2 className={`text-center ${sectionHeading}`}>
             How You Can Help – Get Involved
           </h2>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {helpWays.map((item) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.title}
-                  className="flex flex-col rounded-md border border-neutral-200 bg-white p-8"
+                  className="flex flex-col rounded-lg border border-line bg-white p-8 transition-shadow duration-300 hover:shadow-md"
                 >
-                  <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-md bg-gold-light">
-                    <Icon className="h-5 w-5 text-gold" strokeWidth={1.5} />
+                  <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-md bg-accent-light">
+                    <Icon
+                      aria-hidden="true"
+                      className="h-5 w-5 text-accent"
+                      strokeWidth={1.5}
+                    />
                   </span>
-                  <h3 className="text-lg font-bold text-brand">{item.title}</h3>
+                  <h3 className="text-lg font-semibold text-brand">
+                    {item.title}
+                  </h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-mid">
                     {item.description}
                   </p>
                   <Link
                     href={item.href}
-                    className="mt-6 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wide text-gold hover:gap-2 transition-all"
+                    className="mt-6 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wide text-accent transition-all hover:gap-2"
                   >
-                    {item.cta} <ArrowRight size={14} />
+                    {item.cta} <ArrowRight aria-hidden="true" size={14} />
                   </Link>
                 </article>
               );
@@ -445,56 +494,90 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-brand">
-            Trusted and Transparent Stewardship
-          </h2>
-          <p className="mt-6 text-brand-mid leading-relaxed">
-            We work hard to be worthy of your trust and are committed to
-            transparency and fiscal responsibility. We are proud to be Charity
-            Navigator 4-star charity, a platinum transparency rating by Candid,
-            and to report that 86% of every dollar donation in 2025 was applied
-            directly to support the combat-veterans we served.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-            <Link
-              href="/about#financials"
-              className="text-gold font-semibold text-sm hover:underline underline-offset-4"
-            >
-              See our financials
-            </Link>
-            <a
-              href="https://www.charitynavigator.org/ein/882217122"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold font-semibold text-sm hover:underline underline-offset-4"
-            >
-              Learn about our Charity Navigator rating
-            </a>
-            <a
-              href="https://app.candid.org/profile/14533139/purple-heart-project-88-2217122"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold font-semibold text-sm hover:underline underline-offset-4"
-            >
-              Learn about our Candid rating
-            </a>
+      {/* Stewardship */}
+      <section className="bg-paper px-6 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_1fr] lg:gap-20">
+          <div>
+            <h2 className={sectionHeading}>
+              Trusted and Transparent Stewardship
+            </h2>
+            <p className="mt-6 leading-relaxed text-brand-mid">
+              We work hard to be worthy of your trust and are committed to
+              transparency and fiscal responsibility. We are proud to be Charity
+              Navigator 4-star charity, a platinum transparency rating by Candid,
+              and to report that 86% of every dollar donation in 2025 was applied
+              directly to support the combat-veterans we served.
+            </p>
+            <ul className="mt-8 flex flex-col gap-3">
+              <li>
+                <Link href="/about#financials" className={arrowLink}>
+                  See our financials <ArrowRight aria-hidden="true" size={14} />
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://www.charitynavigator.org/ein/882217122"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={arrowLink}
+                >
+                  Learn about our Charity Navigator rating{" "}
+                  <ArrowRight aria-hidden="true" size={14} />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://app.candid.org/profile/14533139/purple-heart-project-88-2217122"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={arrowLink}
+                >
+                  Learn about our Candid rating{" "}
+                  <ArrowRight aria-hidden="true" size={14} />
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="rounded-lg border border-line bg-white p-8 text-center md:p-10">
+            <p className="font-serif text-7xl font-semibold leading-none text-accent md:text-8xl">
+              86%
+            </p>
+            <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-brand-mid">
+              of every dollar donated in 2025 applied directly to support the
+              veterans we served
+            </p>
+            <div className="mt-8 flex items-center justify-center gap-6 border-t border-line pt-8">
+              <Image
+                src="/candid-platinum-2026.png"
+                alt="Candid Platinum Transparency 2026"
+                width={225}
+                height={225}
+                className="h-24 w-auto"
+              />
+              <Image
+                src="/four-star-rating-2026.png"
+                alt="Charity Navigator Four-Star Rating"
+                width={1801}
+                height={1801}
+                className="h-24 w-auto"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       <Sponsors />
 
-      <section className="bg-brand-light py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+      {/* Stay in contact */}
+      <section className="bg-brand-dark px-6 py-16 text-white sm:px-8 md:py-20">
         <div className="mx-auto max-w-xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-brand">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
             Stay in Contact with PHP
           </h2>
           <NewsletterSignup />
           <Link
             href="/contact"
-            className="mt-4 inline-flex rounded-md border border-brand px-6 py-3 text-sm font-semibold text-brand hover:bg-white transition-colors"
+            className="mt-4 inline-flex rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
             Contact Us
           </Link>

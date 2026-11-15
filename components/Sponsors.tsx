@@ -184,18 +184,18 @@ export default function Sponsors({
 
   return (
     <section
-      className={`bg-gray-50 border-y border-gray-100 py-16 ${className}`}
+      className={`bg-white border-y border-line py-16 md:py-20 ${className}`}
       aria-labelledby="sponsors-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2
           id="sponsors-heading"
-          className="text-2xl md:text-3xl font-bold text-gray-900 text-center"
+          className="text-3xl md:text-4xl font-semibold tracking-tight text-brand text-center"
         >
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-3 text-gray-600 text-center max-w-2xl mx-auto text-sm md:text-base">
+          <p className="mt-3 text-brand-mid text-center max-w-2xl mx-auto text-sm md:text-base">
             {subtitle}
           </p>
         )}
@@ -203,11 +203,11 @@ export default function Sponsors({
 
       <div className="relative mt-10 w-full overflow-hidden">
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-gray-50 to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-gray-50 to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24"
           aria-hidden="true"
         />
 

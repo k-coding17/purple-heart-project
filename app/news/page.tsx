@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PageSection from "@/components/PageSection";
 
 export const metadata: Metadata = {
   title: "News & Media",
@@ -58,25 +60,21 @@ const articles = [
 export default function NewsPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">News &amp; Media</h1>
-        <p className="mt-4 text-white/70 max-w-xl mx-auto text-lg">
-          Veteran stories, program updates, and the latest from the Purple Heart
-          Project.
-        </p>
-      </section>
+      <PageHeader title="News & Media">
+        Veteran stories, program updates, and the latest from the Purple Heart
+        Project.
+      </PageHeader>
 
-      {/* Category filter */}
-      <section className="bg-white border-b border-gray-100 py-4 px-4 sm:px-6 lg:px-8 sticky top-16 z-10">
-        <div className="mx-auto max-w-7xl flex gap-3 overflow-x-auto">
+      {/* Category filter — sticks just below the 80px navbar */}
+      <section className="sticky top-20 z-10 border-b border-line bg-paper px-6 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-6xl gap-3 overflow-x-auto">
           {categories.map((cat) => (
             <button
               key={cat}
               className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 cat === "All"
-                  ? "bg-gold text-white"
-                  : "text-gray-500 hover:text-brand hover:bg-brand-light"
+                  ? "bg-accent text-white"
+                  : "text-brand-mid hover:bg-brand-light hover:text-brand"
               }`}
             >
               {cat}
@@ -86,45 +84,42 @@ export default function NewsPage() {
       </section>
 
       {/* Articles */}
-      <section className="bg-white py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {articles.map((article) => (
-              <article
-                key={article.title}
-                className="border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow group"
-              >
-                <div className="h-1.5 bg-gradient-to-r from-brand to-brand-mid" />
-                <div className="h-44 bg-brand-light flex items-center justify-center">
-                  <span className="text-brand-mid text-xs font-medium uppercase tracking-widest">
+      <PageSection layout="stack">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <article
+              key={article.title}
+              className="group overflow-hidden rounded-lg border border-line bg-white transition-shadow hover:shadow-md"
+            >
+              <div className="flex h-44 items-center justify-center bg-brand-light">
+                <span className="text-xs font-medium uppercase tracking-widest text-brand-mid">
+                  {article.category}
+                </span>
+              </div>
+              <div className="p-6">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="rounded-full bg-accent-light px-2.5 py-0.5 text-xs font-semibold text-accent">
                     {article.category}
                   </span>
+                  <time className="text-xs text-brand-mid">{article.date}</time>
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-xs font-semibold text-brand bg-brand-light px-2.5 py-0.5 rounded-full">
-                      {article.category}
-                    </span>
-                    <time className="text-xs text-gray-400">{article.date}</time>
-                  </div>
-                  <h2 className="font-semibold text-gray-900 leading-snug group-hover:text-brand transition-colors">
-                    {article.title}
-                  </h2>
-                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                  <Link
-                    href="#"
-                    className="mt-4 inline-flex items-center gap-1.5 text-brand text-sm font-medium group-hover:gap-2.5 transition-all"
-                  >
-                    Read more <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+                <h2 className="text-xl font-semibold leading-snug text-brand transition-colors group-hover:text-accent">
+                  {article.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-brand-mid">
+                  {article.excerpt}
+                </p>
+                <Link
+                  href="#"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-all group-hover:gap-2.5"
+                >
+                  Read more <ArrowRight aria-hidden="true" size={13} />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </PageSection>
     </>
   );
 }

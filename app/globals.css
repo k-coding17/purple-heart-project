@@ -1,29 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  /*
+   * Purpleheart & Maple — the two woods joined in the logo.
+   * Warm paper backgrounds, navy for dark bands, purpleheart as the accent,
+   * maple for accents on dark backgrounds. Red is reserved for Donate.
+   */
+  --background: #fbf7f0;
   --foreground: #0f172a;
-  /* Navy Honor — WWP pattern: white chrome, navy hero, red Donate */
-  --brand: #0f172a;
-  --brand-dark: #0f2744;
-  --brand-mid: #64748b;
-  --brand-light: #eef2f6;
-  --gold: #c8102e;
-  --gold-dark: #9b112e;
-  --gold-light: #fef2f2;
+
+  /* Neutrals */
+  --paper: #fbf7f0; /* default page background */
+  --brand-light: #f2ebe0; /* sand: alternate section background */
+  --line: #e4dacb; /* hairlines and card borders on warm backgrounds */
+  --brand: #0f172a; /* ink: headings and primary text */
+  --brand-mid: #566173; /* secondary text */
+  --brand-dark: #0f2744; /* navy: hero and dark bands */
+
+  /* Purpleheart */
+  --accent: #86357a; /* links, buttons, icons */
+  --accent-dark: #6a2860; /* hover */
+  --accent-deep: #4a1d45; /* dark purple band */
+  --accent-light: #f5ebf2; /* tint behind icons */
+
+  /* Maple */
+  --maple: #e9b678;
+  --maple-light: #f3c88f;
+
+  /* Donate only */
+  --donate: #c8102e;
+  --donate-dark: #9b112e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-mid: var(--brand-mid);
   --color-brand-light: var(--brand-light);
-  --color-gold: var(--gold);
-  --color-gold-dark: var(--gold-dark);
-  --color-gold-light: var(--gold-light);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-light: var(--accent-light);
+  --color-maple: var(--maple);
+  --color-maple-light: var(--maple-light);
+  --color-donate: var(--donate);
+  --color-donate-dark: var(--donate-dark);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -31,6 +58,15 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Page and section headings are set in the serif; everything else stays sans. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-source-serif), ui-serif, Georgia, serif;
+    text-wrap: balance;
+  }
 }
 
 /* Sponsor logo marquee — single row, seamless loop */
