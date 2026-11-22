@@ -226,7 +226,7 @@ export default function Home() {
 
       {/* Credentials */}
       <section className="border-b border-line bg-brand-light px-6 py-5 sm:px-8">
-        <ul className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-3 sm:gap-6">
+        <ul className="mx-auto grid w-fit gap-3 sm:grid-flow-col sm:items-center sm:gap-x-6 lg:gap-x-12">
           {credentials.map((item) => {
             const Icon = item.icon;
             return (
