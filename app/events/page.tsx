@@ -59,7 +59,7 @@ export default function EventsPage() {
                 key={event.title}
                 className="grid gap-4 border-t border-line py-8 md:grid-cols-[1fr_2fr] md:gap-16"
               >
-                <div className="space-y-2 text-sm text-brand-mid">
+                <div className="space-y-2 text-base text-brand-mid">
                   <p className="flex items-center gap-2 font-semibold text-brand">
                     <Calendar
                       aria-hidden="true"
@@ -88,7 +88,7 @@ export default function EventsPage() {
                   <h2 className="mt-3 text-2xl font-semibold tracking-tight text-brand">
                     {event.title}
                   </h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-mid">
+                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-brand-mid">
                     {event.description}
                   </p>
                 </div>
@@ -117,7 +117,7 @@ export default function EventsPage() {
         </p>
         <Link
           href="/contact"
-          className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+          className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-dark"
         >
           Contact Us <ArrowRight aria-hidden="true" size={16} />
         </Link>

@@ -195,7 +195,7 @@ export default function Sponsors({
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-3 text-brand-mid text-center max-w-2xl mx-auto text-sm md:text-base">
+          <p className="mt-4 text-brand-mid text-center max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
             {subtitle}
           </p>
         )}

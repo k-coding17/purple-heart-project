@@ -30,11 +30,11 @@ const contactInfo = [
   },
 ];
 
-const fieldLabel = "mb-1 block text-sm font-medium text-brand";
+const fieldLabel = "mb-1.5 block text-base font-medium text-brand";
 const fieldInput =
-  "w-full rounded-md border border-line bg-white px-4 py-2.5 text-brand placeholder:text-brand-mid focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent";
+  "w-full rounded-md border border-line bg-white px-4 py-3 text-base text-brand placeholder:text-brand-mid focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent";
 const smallLabel =
-  "text-xs font-semibold uppercase tracking-widest text-brand-mid";
+  "text-sm font-semibold uppercase tracking-wide text-brand-mid";
 
 export default function ContactPage() {
   return (
@@ -116,7 +116,7 @@ export default function ContactPage() {
                     <div>
                       <p className={`mb-0.5 ${smallLabel}`}>{item.label}</p>
                       <p className="font-semibold text-brand">{item.value}</p>
-                      <p className="text-sm text-brand-mid">{item.sub}</p>
+                      <p className="text-base text-brand-mid">{item.sub}</p>
                     </div>
                   </div>
                 );
@@ -126,7 +126,7 @@ export default function ContactPage() {
             {/* Crisis note */}
             <div className="mt-10 rounded-lg border border-line bg-brand-light p-6">
               <p className="mb-1 font-semibold text-brand">Are You in Crisis?</p>
-              <p className="text-sm leading-relaxed text-brand">
+              <p className="text-base leading-relaxed text-brand">
                 If you or a veteran you know is in crisis, please call the{" "}
                 <strong>Veterans Crisis Line at 988 (Press 1)</strong> or text{" "}
                 <strong>838255</strong>. Help is available 24/7.
@@ -140,7 +140,7 @@ export default function ContactPage() {
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                className="inline-flex items-center gap-2 text-base font-semibold text-accent hover:underline"
               >
                 X (Twitter) →
               </a>

@@ -141,7 +141,7 @@ const sectionHeading =
 
 /** Text link with an arrow, used for secondary actions. */
 const arrowLink =
-  "inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline";
+  "inline-flex items-center gap-2 text-base font-semibold text-accent underline-offset-4 hover:underline";
 
 function StoryPhoto({
   label,
@@ -164,13 +164,13 @@ function StoryPhoto({
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 px-2 text-center">
             <User className="h-8 w-8 text-brand-mid" strokeWidth={1.5} />
-            <span className="text-xs font-semibold uppercase tracking-wide text-brand-mid">
+            <span className="text-sm font-semibold uppercase tracking-wide text-brand-mid">
               {label} photo
             </span>
           </div>
         )}
       </div>
-      <figcaption className="mt-2 text-center text-xs font-semibold uppercase tracking-wide text-brand">
+      <figcaption className="mt-2 text-center text-sm font-semibold uppercase tracking-wide text-brand">
         {label}
       </figcaption>
     </figure>
@@ -181,20 +181,27 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-brand-dark">
-        <Image
-          src="/hero-workbench1.png"
-          alt="Hand tools, wood shavings, and military memorabilia on a workbench"
-          fill
-          preload
-          className="object-cover object-[58%_center] md:object-center"
-          sizes="100vw"
-        />
+      <section className="relative isolate overflow-hidden bg-brand-dark [--hero-photo-height:min(80vw,26rem)] [--hero-photo-top:max(-11vw,-3.625rem)] md:[--hero-photo-top:min(-4rem,-5.75vw)]">
+        {/* Lift the photo's empty backdrop above the frame to keep more of the bench. */}
+        <div className="absolute inset-x-0 top-[var(--hero-photo-top)] h-[var(--hero-photo-height)] md:bottom-0 md:h-auto">
+          <Image
+            src="/hero-workbench.png"
+            alt="Hand tools, wood shavings, and military memorabilia on a workbench"
+            fill
+            preload
+            className="object-cover object-[right_top] xl:object-[85%_top]"
+            sizes="100vw"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-6 bg-linear-to-t from-brand-dark to-transparent md:hidden"
+          />
+        </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-brand from-8% via-brand/65 to-transparent md:bg-gradient-to-r md:from-brand md:via-brand/70 md:to-transparent"
+          className="absolute inset-0 hidden bg-linear-to-r from-brand from-8% via-brand/70 to-transparent md:block xl:via-[40%] xl:to-[52%]"
         />
-        <div className="relative mx-auto flex min-h-[33rem] max-w-7xl items-end px-6 pb-12 pt-32 sm:px-8 md:min-h-[37rem] md:items-center md:py-20">
+        <div className="relative mx-auto flex min-h-[33rem] max-w-7xl items-end px-6 pb-12 pt-[calc(var(--hero-photo-height)+var(--hero-photo-top))] sm:px-8 md:min-h-[34rem] md:items-center md:py-20 xl:min-h-[max(34rem,34vw)]">
           <div className="max-w-xl">
             <span
               aria-hidden="true"
@@ -203,13 +210,13 @@ export default function Home() {
             <h1 className="text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Serving Combat-Wounded Veterans
             </h1>
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-white/90 md:text-lg">
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-on-dark-muted md:text-lg">
               Empowering combat-wounded veterans through woodworking and
               community
             </p>
             <Link
               href="/programs#scholarship"
-              className="mt-8 inline-flex items-center gap-3 rounded-md bg-maple px-6 py-3.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-maple-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-8 inline-flex items-center gap-3 rounded-md bg-maple px-6 py-3.5 text-base font-semibold text-brand-dark transition-colors hover:bg-maple-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Apply Now <ArrowRight aria-hidden="true" size={16} />
             </Link>
@@ -229,7 +236,7 @@ export default function Home() {
                   className="h-5 w-5 shrink-0 text-accent"
                   strokeWidth={1.5}
                 />
-                <span className="text-sm font-semibold leading-snug text-brand">
+                <span className="text-base font-semibold leading-snug text-brand">
                   {item.label}
                 </span>
               </li>
@@ -269,15 +276,12 @@ export default function Home() {
               aria-hidden="true"
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg bg-maple/45"
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-brand-light">
-              <Image
-                src="/hero-workbench.png"
-                alt="Traditional hand tools arranged on a woodworking bench"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1280px) 545px, (min-width: 768px) 45vw, 100vw"
-              />
-            </div>
+            {/* Blank until a dedicated photo is chosen for this section. */}
+            <div
+              className="relative aspect-[4/3] overflow-hidden rounded-lg border border-dashed border-brand-mid/30 bg-brand-light"
+              role="img"
+              aria-label="Photo placeholder"
+            />
           </div>
         </div>
       </section>
@@ -298,7 +302,7 @@ export default function Home() {
               <blockquote className="font-serif text-2xl leading-snug md:text-[1.75rem]">
                 {testimonials[0].quote}
               </blockquote>
-              <figcaption className="mt-5 text-sm font-semibold text-maple-light">
+              <figcaption className="mt-5 text-base font-semibold text-maple-light">
                 {testimonials[0].attribution}
               </figcaption>
             </figure>
@@ -308,10 +312,10 @@ export default function Home() {
                   key={item.attribution}
                   className="border-t border-white/20 pt-4"
                 >
-                  <blockquote className="text-sm leading-relaxed text-white/85">
+                  <blockquote className="text-base leading-relaxed text-on-dark-muted">
                     {item.quote}
                   </blockquote>
-                  <figcaption className="mt-3 text-sm font-semibold text-maple-light">
+                  <figcaption className="mt-3 text-base font-semibold text-maple-light">
                     {item.attribution}
                   </figcaption>
                 </figure>
@@ -331,14 +335,14 @@ export default function Home() {
             <p className="mt-3 font-semibold text-brand">
               Combat-wounded Veterans
             </p>
-            <p className="mt-1 text-sm text-brand-mid">Served since 2026</p>
+            <p className="mt-1 text-base text-brand-mid">Served since 2026</p>
           </div>
           <div>
             <p className="font-serif text-6xl font-semibold text-accent md:text-7xl">
               42
             </p>
             <p className="mt-3 font-semibold text-brand">PHP Scholarships</p>
-            <p className="mt-1 text-sm text-brand-mid">Awarded Annually</p>
+            <p className="mt-1 text-base text-brand-mid">Awarded Annually</p>
           </div>
         </div>
       </section>
@@ -374,7 +378,7 @@ export default function Home() {
                       <StoryPhoto label="Before" src={story.beforeSrc} />
                       <StoryPhoto label="After" src={story.afterSrc} />
                     </div>
-                    <p className="mt-4 text-center text-sm font-semibold text-brand">
+                    <p className="mt-4 text-center text-base font-semibold text-brand">
                       {story.name}
                     </p>
                   </article>
@@ -410,7 +414,7 @@ export default function Home() {
                     strokeWidth={1.5}
                   />
                   <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-[0.9375rem]">
+                  <p className="mt-3 text-base leading-relaxed text-on-dark-muted md:text-lg">
                     {item.description}
                   </p>
                 </div>
@@ -436,7 +440,7 @@ export default function Home() {
                   href={item.href}
                   className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-8"
                 >
-                  <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-brand-mid sm:w-36">
+                  <span className="shrink-0 text-sm font-medium uppercase tracking-wide text-brand-mid sm:w-36">
                     {item.date}
                   </span>
                   <span className="flex-1 text-lg font-semibold leading-snug text-brand transition-colors group-hover:text-accent">
@@ -478,12 +482,12 @@ export default function Home() {
                   <h3 className="text-lg font-semibold text-brand">
                     {item.title}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-mid">
+                  <p className="mt-3 flex-1 text-base leading-relaxed text-brand-mid">
                     {item.description}
                   </p>
                   <Link
                     href={item.href}
-                    className="mt-6 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wide text-accent transition-all hover:gap-2"
+                    className="mt-6 inline-flex items-center gap-1 text-base font-semibold uppercase tracking-wide text-accent transition-all hover:gap-2"
                   >
                     {item.cta} <ArrowRight aria-hidden="true" size={14} />
                   </Link>
@@ -542,7 +546,7 @@ export default function Home() {
             <p className="font-serif text-7xl font-semibold leading-none text-accent md:text-8xl">
               86%
             </p>
-            <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-brand-mid">
+            <p className="mx-auto mt-4 max-w-xs text-base leading-relaxed text-brand-mid">
               of every dollar donated in 2025 applied directly to support the
               veterans we served
             </p>
@@ -577,7 +581,7 @@ export default function Home() {
           <NewsletterSignup />
           <Link
             href="/contact"
-            className="mt-4 inline-flex rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            className="mt-4 inline-flex rounded-md border border-white/40 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10"
           >
             Contact Us
           </Link>

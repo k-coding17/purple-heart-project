@@ -79,7 +79,7 @@ export default function BenchBrigadePage() {
         <div className="mt-8">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-dark"
           >
             Get Involved <ArrowRight aria-hidden="true" size={16} />
           </Link>
@@ -108,7 +108,7 @@ export default function BenchBrigadePage() {
                 <h3 className="mt-5 text-lg font-semibold text-brand">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-mid">
+                <p className="mt-2 text-base leading-relaxed text-brand-mid">
                   {item.description}
                 </p>
               </div>
@@ -129,10 +129,10 @@ export default function BenchBrigadePage() {
               href="#"
               className="group flex items-center justify-between gap-4 rounded-lg border border-line bg-white px-5 py-4 transition-colors hover:border-accent"
             >
-              <span className="text-sm font-medium text-brand group-hover:text-accent">
+              <span className="text-base font-medium text-brand group-hover:text-accent">
                 {resource}
               </span>
-              <span className="shrink-0 text-xs font-medium text-brand-mid group-hover:text-accent">
+              <span className="shrink-0 text-sm font-medium text-brand-mid group-hover:text-accent">
                 Download
               </span>
             </a>
@@ -154,7 +154,7 @@ export default function BenchBrigadePage() {
             <Link
               key={y.year}
               href={y.href}
-              className="rounded-md border border-maple/50 px-6 py-3 text-center text-sm font-semibold text-maple transition-colors hover:border-maple hover:bg-maple/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maple"
+              className="rounded-md border border-maple/50 px-6 py-3.5 text-center text-base font-semibold text-maple transition-colors hover:border-maple hover:bg-maple/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maple"
             >
               {y.year} Deliveries
             </Link>

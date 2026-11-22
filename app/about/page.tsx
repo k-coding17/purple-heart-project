@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="mt-8">
           <Link
             href="/programs#scholarship"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-dark"
           >
             Apply Now <ArrowRight aria-hidden="true" size={16} />
           </Link>
@@ -103,7 +103,7 @@ export default function AboutPage() {
             </a>
           ))}
         </div>
-        <p className="mt-6 text-sm text-brand-mid">
+        <p className="mt-6 text-base text-brand-mid">
           Additional financial details are available on our{" "}
           <a
             href="https://app.candid.org/profile/14533139/purple-heart-project-88-2217122"
@@ -134,10 +134,10 @@ export default function AboutPage() {
               href="#"
               className="group flex items-center justify-between gap-4 rounded-lg border border-line bg-white px-5 py-4 transition-colors hover:border-accent"
             >
-              <span className="text-sm font-medium text-brand group-hover:text-accent">
+              <span className="text-base font-medium text-brand group-hover:text-accent">
                 {item}
               </span>
-              <span className="shrink-0 text-xs font-medium text-brand-mid group-hover:text-accent">
+              <span className="shrink-0 text-sm font-medium text-brand-mid group-hover:text-accent">
                 Download PDF
               </span>
             </a>

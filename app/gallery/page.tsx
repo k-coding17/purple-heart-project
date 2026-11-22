@@ -36,12 +36,12 @@ export default function GalleryPage() {
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-md bg-accent-light">
                 <UserRound aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
               </div>
-              <p className="text-xs font-medium text-brand">Veteran Name</p>
-              <p className="text-xs text-brand-mid">Branch • Year</p>
+              <p className="text-sm font-medium text-brand">Veteran Name</p>
+              <p className="text-sm text-brand-mid">Branch • Year</p>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-brand-mid">
+        <p className="mt-8 text-center text-base text-brand-mid">
           Photos and stories will be displayed here. Contact us to add a veteran
           to the Wall of Heroes.
         </p>
@@ -64,7 +64,7 @@ export default function GalleryPage() {
                   <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-md bg-accent-light sm:mb-3 sm:h-12 sm:w-12">
                     <ImageIcon aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
                   </div>
-                  <p className="text-xs text-brand-mid">
+                  <p className="text-sm text-brand-mid">
                     {year} Delivery Photo {i}
                   </p>
                 </div>

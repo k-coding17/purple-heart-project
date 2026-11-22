@@ -57,7 +57,7 @@ export default function GovernancePage() {
               <PersonPlaceholder />
               <div className="min-w-0">
                 <p className="font-semibold text-brand">{member.name}</p>
-                <p className="mt-1 text-sm text-accent">{member.title}</p>
+                <p className="mt-1 text-base text-accent">{member.title}</p>
               </div>
             </div>
           ))}
@@ -76,7 +76,7 @@ export default function GovernancePage() {
               <PersonPlaceholder />
               <div className="min-w-0">
                 <p className="font-semibold text-brand">{v.name}</p>
-                <p className="mt-1 text-sm text-brand-mid">{v.role}</p>
+                <p className="mt-1 text-base text-brand-mid">{v.role}</p>
               </div>
             </div>
           ))}

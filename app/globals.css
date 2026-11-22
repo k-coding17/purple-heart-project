@@ -12,10 +12,13 @@
   /* Neutrals */
   --paper: #fbf7f0; /* default page background */
   --brand-light: #f2ebe0; /* sand: alternate section background */
-  --line: #e4dacb; /* hairlines and card borders on warm backgrounds */
+  --line: #d9cdb8; /* hairlines and card borders on warm backgrounds */
   --brand: #0f172a; /* ink: headings and primary text */
-  --brand-mid: #566173; /* secondary text */
+  /* Secondary text: darkened for older readers (AAA on paper). */
+  --brand-mid: #3f4b5c;
   --brand-dark: #0f2744; /* navy: hero and dark bands */
+  /* Soft white for secondary copy on navy and purple bands. */
+  --on-dark-muted: #e8eef6;
 
   /* Purpleheart */
   --accent: #86357a; /* links, buttons, icons */
@@ -49,6 +52,7 @@
   --color-maple-light: var(--maple-light);
   --color-donate: var(--donate);
   --color-donate-dark: var(--donate-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono);
@@ -58,6 +62,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* 18px base helps visitors in their 30s and older read body copy. */
+  font-size: 1.125rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
 }
 
 /* Page and section headings are set in the serif; everything else stays sans. */
@@ -65,7 +73,19 @@ body {
   h1,
   h2 {
     font-family: var(--font-source-serif), ui-serif, Georgia, serif;
+    line-height: 1.2;
     text-wrap: balance;
+  }
+
+  p {
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /* Clear keyboard focus for visitors who tab through the page. */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 

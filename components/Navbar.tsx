@@ -99,7 +99,7 @@ function DropdownItem({ item }: { item: NavItem }) {
               <Link
                 key={child.href}
                 href={child.href}
-                className="block px-4 py-2 text-sm font-medium text-black hover:text-accent hover:bg-brand-light transition-colors"
+                className="block px-4 py-2.5 text-base font-medium text-black hover:text-accent hover:bg-brand-light transition-colors"
                 onClick={() => setOpen(false)}
               >
                 {child.label}
@@ -131,7 +131,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center">
             <Link
               href="/donate"
-              className="rounded-md bg-donate px-5 py-2 text-sm font-semibold text-white hover:bg-donate-dark transition-colors"
+              className="rounded-md bg-donate px-5 py-2.5 text-base font-semibold text-white hover:bg-donate-dark transition-colors"
             >
               Donate
             </Link>
@@ -184,7 +184,7 @@ export default function Navbar() {
                       key={child.href}
                       href={child.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block text-black hover:text-accent text-sm font-medium py-1.5 transition-colors"
+                      className="block text-black hover:text-accent text-base font-medium py-2 transition-colors"
                     >
                       {child.label}
                     </Link>
@@ -197,7 +197,7 @@ export default function Navbar() {
             <Link
               href="/donate"
               onClick={() => setMobileOpen(false)}
-              className="block text-center rounded-md bg-donate px-5 py-2.5 text-sm font-semibold text-white hover:bg-donate-dark transition-colors"
+              className="block text-center rounded-md bg-donate px-5 py-3 text-base font-semibold text-white hover:bg-donate-dark transition-colors"
             >
               Donate
             </Link>

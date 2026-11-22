@@ -55,7 +55,7 @@ export default function PageSection({
         {hasHeading && (
           <div className={isCentered ? "text-center" : undefined}>
             {eyebrow && (
-              <p className={`mb-3 text-xs font-semibold uppercase tracking-widest ${isDark ? "text-maple" : "text-accent"}`}>
+              <p className={`mb-3 text-sm font-semibold uppercase tracking-wide ${isDark ? "text-maple" : "text-accent"}`}>
                 {eyebrow}
               </p>
             )}
@@ -65,7 +65,7 @@ export default function PageSection({
               </h2>
             )}
             {intro && (
-              <p className={`mt-3 max-w-2xl leading-relaxed ${isDark ? "text-white/80" : "text-brand-mid"} ${isCentered ? "mx-auto" : ""}`}>
+              <p className={`mt-4 max-w-2xl text-lg leading-relaxed ${isDark ? "text-on-dark-muted" : "text-brand-mid"} ${isCentered ? "mx-auto" : ""}`}>
                 {intro}
               </p>
             )}

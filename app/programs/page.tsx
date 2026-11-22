@@ -29,7 +29,7 @@ function ChecklistCard({ title, items }: { title: string; items: string[] }) {
       <h3 className="text-lg font-semibold text-brand">{title}</h3>
       <ul className="mt-4 space-y-2">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-3 text-sm text-brand">
+          <li key={item} className="flex items-start gap-3 text-base text-brand">
             <span
               aria-hidden="true"
               className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
@@ -43,7 +43,7 @@ function ChecklistCard({ title, items }: { title: string; items: string[] }) {
 }
 
 const primaryButton =
-  "inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark";
+  "inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-dark";
 
 export default function ProgramsPage() {
   return (

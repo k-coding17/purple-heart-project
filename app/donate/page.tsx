@@ -54,7 +54,7 @@ export default function DonatePage() {
           <h2 className="text-2xl font-semibold tracking-tight text-brand md:text-3xl">
             Make a Donation
           </h2>
-          <p className="mt-2 text-sm text-brand-mid">
+          <p className="mt-2 text-base text-brand-mid">
             Purple Heart Project is a 501(c)(3) nonprofit. Your gift is
             tax-deductible.
           </p>
@@ -73,12 +73,12 @@ export default function DonatePage() {
             type="number"
             placeholder="Or enter a custom amount"
             aria-label="Or enter a custom amount"
-            className="mt-6 w-full min-w-0 rounded-md border border-line px-3 py-3 text-center text-sm text-brand placeholder:text-brand-mid focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
+            className="mt-6 w-full min-w-0 rounded-md border border-line px-3 py-3.5 text-center text-base text-brand placeholder:text-brand-mid focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <button className="mt-6 w-full rounded-md bg-donate py-3.5 text-lg font-bold text-white transition-colors hover:bg-donate-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-donate">
             Donate Now
           </button>
-          <p className="mt-4 text-xs text-brand-mid">
+          <p className="mt-4 text-sm text-brand-mid">
             Secure payment processing. You will receive a receipt via email.
           </p>
         </div>
@@ -103,12 +103,12 @@ export default function DonatePage() {
                 <h3 className="mb-2 text-lg font-semibold text-brand">
                   {option.title}
                 </h3>
-                <p className="mb-6 text-sm leading-relaxed text-brand-mid">
+                <p className="mb-6 text-base leading-relaxed text-brand-mid">
                   {option.description}
                 </p>
                 <a
                   href={option.href}
-                  className="mt-auto self-start text-sm font-semibold text-accent underline underline-offset-4 transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  className="mt-auto self-start text-base font-semibold text-accent underline underline-offset-4 transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                   {option.cta} →
                 </a>

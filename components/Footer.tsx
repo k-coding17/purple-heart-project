@@ -38,21 +38,21 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="space-y-4">
             <Logo alwaysShowText imageClassName="h-9 w-auto" />
-            <p className="text-sm leading-relaxed">
+            <p className="text-base leading-relaxed">
               Empowering combat-wounded veterans through woodworking and
               community — since 2016.
             </p>
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2.5 text-base">
               <div className="flex items-center gap-2">
-                <Phone size={14} className="text-accent shrink-0" />
+                <Phone size={16} className="text-accent shrink-0" />
                 <span>(253) 381-4113</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail size={14} className="text-accent shrink-0" />
+                <Mail size={16} className="text-accent shrink-0" />
                 <span>info@ThePurpleHeartProject.org</span>
               </div>
               <div className="flex items-start gap-2">
-                <MapPin size={14} className="text-accent shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-accent shrink-0 mt-0.5" />
                 <span>
                   P.O. Box 61
                   <br />
@@ -64,15 +64,15 @@ export default function Footer() {
 
           {linkEntries.map(([heading, links]) => (
             <div key={heading}>
-              <h3 className="text-brand font-semibold text-sm uppercase tracking-wider mb-4">
+              <h3 className="text-brand font-semibold text-base uppercase tracking-wide mb-4">
                 {heading}
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm hover:text-brand hover:underline transition-colors"
+                      className="text-base hover:text-brand hover:underline transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -116,7 +116,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="mt-10 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-mid">
+        <div className="mt-10 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-brand-mid">
           <p>
             © {new Date().getFullYear()} Purple Heart Project. All rights
             reserved.

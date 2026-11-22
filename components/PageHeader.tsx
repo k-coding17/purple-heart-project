@@ -19,7 +19,7 @@ export default function PageHeader({ title, children }: PageHeaderProps) {
           {title}
         </h1>
         {children && (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">
+          <p className="mt-5 max-w-2xl text-xl leading-relaxed text-on-dark-muted">
             {children}
           </p>
         )}
