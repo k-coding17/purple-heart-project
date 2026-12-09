@@ -126,6 +126,9 @@ function SponsorTile({
       width={sponsor.width}
       height={sponsor.height}
       sizes={`${tileWidth}px`}
+      // Lazy loading misses logos that slide in through the clipped marquee,
+      // leaving blank tiles, so the nine small logos load with the page.
+      loading="eager"
       className="h-full w-full object-contain object-center"
       draggable={false}
     />

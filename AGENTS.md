@@ -6,15 +6,21 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Working in this repo
 
-The Purple Heart Project (PHP) website is a collaboration between two people: the PHP operator and the developer (the user). The PHP operator is an older adult without a software development background and is close to the developer, like family. In reports, messages, and explanations for the operator, use a warm, conversational tone that fits their relationship. Keep it respectful and avoid stiff or overly formal wording. Describe what people will see or be able to do on the website, and explain any technical term the operator needs to make a decision.
+The Purple Heart Project (PHP) website is a collaboration between two people: the PHP operator and the developer (the user). The PHP operator is an older adult without a software development background and is close to the developer, like family. In reports, messages, and explanations for the operator, use a warm, conversational tone that fits their relationship. Keep it respectful and avoid stiff or overly formal wording. Describe what people will see or be able to do on the website, and explain any technical term the operator needs to make a decision. Write every report for the operator in English.
 
 Two AI agents work here in turns: Claude (in Cursor) and Codex. Both work on the same local folder, never at the same time. This file is the one set of rules for both. Change the rules here, not in tool-specific settings.
+
+## Live site and rebuild
+
+Purple Heart Project is a real nonprofit charity. Its current public website is [www.thepurpleheartproject.org](https://www.thepurpleheartproject.org/), built and hosted on Wix. This repository contains the replacement website, which is still in development. The current Wix site continues to serve visitors while the replacement is being built and reviewed.
+
+Once the replacement is ready and the developer approves the launch, it will replace the Wix site at the same public address. Visitors will continue to use `www.thepurpleheartproject.org`. A preview deployment or a deployment from `main` does not by itself switch the public domain. Treat the domain cutover as a separate launch step, and keep the current Wix site serving visitors until that cutover is approved.
 
 ## Branches
 
 The project uses a three-branch workflow:
 
-- `main`: the live site that visitors use.
+- `main`: the production branch for the replacement site. The Wix site serves the public domain until launch.
 - `staging`: the preview used to review changes before they go live.
 - `dev`: the developer's branch for work in progress.
 
@@ -40,7 +46,9 @@ Update `HANDOFF.md` at the end of every task, including when the same agent will
 
 ## Reports for the PHP operator
 
-When the developer asks for a report for the PHP operator, use `HANDOFF.md` as the starting point and verify relevant details against the current project state. Lead with the major updates, explain what they mean for website visitors or day-to-day operations, and include each item the developer asks you to cover. Make any requests for photos, information, or decisions specific and easy to act on. Clearly distinguish changes the operator can review now from plans and changes that are already live. Use short sentences and familiar words suited to a reader without a software development background.
+When the developer asks for a report for the PHP operator, use `HANDOFF.md` as the starting point and verify relevant details against the current project state. Write the report in English, every time. Lead with the major updates, explain what they mean for website visitors or day-to-day operations, and include each item the developer asks you to cover. Make any requests for photos, information, or decisions specific and easy to act on. Clearly distinguish changes the operator can review now from plans and changes that are already live. Use short sentences and familiar words suited to a reader without a software development background.
+
+For each new report, cover work completed after the last report the developer confirmed sending, unless the developer asks for a recap. Record that send and the version it covered in `HANDOFF.md` so the next report has a clear starting point.
 
 ## Design rules
 
