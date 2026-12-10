@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import PageSection from "@/components/PageSection";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -30,9 +31,6 @@ const contactInfo = [
   },
 ];
 
-const fieldLabel = "mb-1.5 block text-base font-medium text-brand";
-const fieldInput =
-  "w-full rounded-md border border-line bg-white px-4 py-3 text-base text-brand placeholder:text-brand-mid focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent";
 const smallLabel =
   "text-sm font-semibold uppercase tracking-wide text-brand-mid";
 
@@ -51,49 +49,7 @@ export default function ContactPage() {
             <h2 className="mb-6 text-2xl font-semibold tracking-tight text-brand md:text-3xl">
               Send Us a Message
             </h2>
-            <form className="space-y-5">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div>
-                  <label className={fieldLabel}>First Name</label>
-                  <input type="text" className={fieldInput} />
-                </div>
-                <div>
-                  <label className={fieldLabel}>Last Name</label>
-                  <input type="text" className={fieldInput} />
-                </div>
-              </div>
-              <div>
-                <label className={fieldLabel}>Email</label>
-                <input type="email" className={fieldInput} />
-              </div>
-              <div>
-                <label className={fieldLabel}>I am a…</label>
-                <select className={fieldInput}>
-                  <option value="">Select one</option>
-                  <option>Combat-Wounded Veteran (Scholarship Inquiry)</option>
-                  <option>Family Member / Caregiver</option>
-                  <option>Supporter / Donor</option>
-                  <option>Volunteer / Bench Brigade</option>
-                  <option>Nominating a Veteran (Blue Chip)</option>
-                  <option>Media / Press</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div>
-                <label className={fieldLabel}>Message</label>
-                <textarea
-                  rows={5}
-                  className={`${fieldInput} resize-none`}
-                  placeholder="How can we help you?"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full rounded-md bg-accent py-3.5 font-semibold text-white transition-colors hover:bg-accent-dark"
-              >
-                Send Message
-              </button>
-            </form>
+            <ContactForm />
           </div>
 
           {/* Contact info */}

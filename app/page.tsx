@@ -11,6 +11,8 @@ import {
   Landmark,
   User,
   Megaphone,
+  Sprout,
+  Handshake,
 } from "lucide-react";
 import Sponsors from "@/components/Sponsors";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -43,7 +45,7 @@ const helpWays = [
     cta: "Ways to give",
   },
   {
-    icon: Hammer,
+    icon: Handshake,
     title: "Volunteer & the Bench Brigade",
     description:
       "Past students return to assist in class. Bench Brigade volunteers build and hand-deliver a workbench to each graduate's home.",
@@ -83,7 +85,7 @@ const highlights = [
       "Traditional hand-tool woodworking offers combat-wounded veterans a rewarding blend of therapeutic, emotional, and practical benefits. Shaping wood with only hand tools—without the dust, danger, and noise of power tools—focuses the mind and develops skills. It can be transformative by helping veterans address combat trauma, rebuild confidence, and experience a renewed sense of purpose and connection.",
   },
   {
-    icon: Heart,
+    icon: Sprout,
     title: "Healing Through Craft",
     description:
       "The quiet, focused practice of crafting wood by hand provides a calming, meditative outlet for veterans coping with the lasting effects of combat. The deliberate pace of hand-tool work offers a peaceful respite and channels anxious energy into purposeful, creative action. Many veterans report reduced nightmares, greater relaxation, and a sense of peace after engaging in this craft.",
@@ -110,6 +112,9 @@ const veteranStories: {
 /** Repeated so one loop is wider than the screen and the drift has no gap. */
 const storyLoop = [...veteranStories, ...veteranStories];
 const marqueeStories = [...storyLoop, ...storyLoop];
+
+/** Update both values once a year, after the year's scholarships are awarded. */
+const scholarshipStat = { count: 43, year: 2026 };
 
 const journeyLinks = [
   { href: "/about", label: "Learn More about PHP" },
@@ -142,6 +147,14 @@ const sectionHeading =
 /** Text link with an arrow, used for secondary actions. */
 const arrowLink =
   "inline-flex items-center gap-2 text-base font-semibold text-accent underline-offset-4 hover:underline";
+
+/** Outlined button for the links under "What PHP Does"; quieter than the filled Apply and Donate buttons. */
+const outlineButton =
+  "inline-flex items-center gap-2 rounded-md border-2 border-accent bg-white px-5 py-2.5 text-base font-semibold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Round icon badge used by the icon rows on the homepage. */
+const iconCircle =
+  "flex h-16 w-16 shrink-0 items-center justify-center rounded-full";
 
 function StoryPhoto({
   label,
@@ -261,10 +274,10 @@ export default function Home() {
               community so they may find peace through craft and know they are
               never alone or forgotten.
             </p>
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+            <ul className="mt-8 flex flex-wrap gap-3">
               {journeyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={arrowLink}>
+                  <Link href={link.href} className={outlineButton}>
                     {link.label} <ArrowRight aria-hidden="true" size={14} />
                   </Link>
                 </li>
@@ -282,6 +295,49 @@ export default function Home() {
               role="img"
               aria-label="Photo placeholder"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Who is PHP — the people behind the program. Draft layout: text and photo are placeholders until Luther sends them. */}
+      <section className="bg-brand-light px-6 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 lg:gap-16">
+          <div className="relative order-last md:order-first">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -translate-x-3 translate-y-3 rounded-lg bg-accent/15"
+            />
+            <div
+              className="relative flex aspect-[4/3] flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border border-dashed border-brand-mid/30 bg-paper"
+              role="img"
+              aria-label="Photo placeholder"
+            >
+              <Users
+                aria-hidden="true"
+                className="h-10 w-10 text-brand-mid"
+                strokeWidth={1.5}
+              />
+              <span className="text-sm font-semibold uppercase tracking-wide text-brand-mid">
+                Photo of the PHP people
+              </span>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-brand md:text-5xl">
+              Who is PHP
+            </h2>
+            <p className="mt-5 text-base italic leading-relaxed text-brand-mid md:text-lg">
+              [Luther&apos;s words go here: who is behind PHP, how it started,
+              and the instructors and volunteers who make it happen. Two or
+              three sentences.]
+            </p>
+            <p className="mt-6 font-serif text-lg text-brand">
+              — Name, Title
+            </p>
+            <Link href="/about" className={`mt-8 ${outlineButton}`}>
+              Meet the People Behind PHP{" "}
+              <ArrowRight aria-hidden="true" size={14} />
+            </Link>
           </div>
         </div>
       </section>
@@ -339,10 +395,12 @@ export default function Home() {
           </div>
           <div>
             <p className="font-serif text-6xl font-semibold text-accent md:text-7xl">
-              42
+              {scholarshipStat.count}
             </p>
             <p className="mt-3 font-semibold text-brand">PHP Scholarships</p>
-            <p className="mt-1 text-base text-brand-mid">Awarded Annually</p>
+            <p className="mt-1 text-base text-brand-mid">
+              Awarded in {scholarshipStat.year}
+            </p>
           </div>
         </div>
       </section>
@@ -394,11 +452,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What Veterans Find Here — the one purpleheart band on the page */}
+      {/* What PHP Provides Combat Veterans — the one purpleheart band on the page */}
       <section className="bg-accent-deep px-6 py-16 text-white sm:px-8 md:py-24">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            What Veterans Find Here
+            What PHP Provides Combat Veterans
           </h2>
           <div className="mt-12 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
             {highlights.map((item) => {
@@ -408,12 +466,16 @@ export default function Home() {
                   key={item.title}
                   className="md:px-8 md:first:pl-0 md:last:pr-0"
                 >
-                  <Icon
-                    aria-hidden="true"
-                    className="h-7 w-7 text-maple"
-                    strokeWidth={1.5}
-                  />
-                  <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
+                  <span
+                    className={`${iconCircle} bg-white/10 ring-1 ring-maple/50`}
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className="h-8 w-8 text-maple"
+                      strokeWidth={1.5}
+                    />
+                  </span>
+                  <h3 className="mt-6 text-xl font-semibold">{item.title}</h3>
                   <p className="mt-3 text-base leading-relaxed text-on-dark-muted md:text-lg">
                     {item.description}
                   </p>
@@ -472,10 +534,10 @@ export default function Home() {
                   key={item.title}
                   className="flex flex-col rounded-lg border border-line bg-white p-8 transition-shadow duration-300 hover:shadow-md"
                 >
-                  <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-md bg-accent-light">
+                  <span className={`${iconCircle} mb-6 bg-accent-light`}>
                     <Icon
                       aria-hidden="true"
-                      className="h-5 w-5 text-accent"
+                      className="h-8 w-8 text-accent"
                       strokeWidth={1.5}
                     />
                   </span>

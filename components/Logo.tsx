@@ -14,6 +14,8 @@ type LogoProps = {
   /** When false, org name hides on small screens (navbar). Footer should pass true. */
   alwaysShowText?: boolean;
   priority?: boolean;
+  /** Size of the org name; the footer uses a larger size than the navbar. */
+  textClassName?: string;
 };
 
 export default function Logo({
@@ -21,6 +23,7 @@ export default function Logo({
   showText = true,
   alwaysShowText = false,
   priority = false,
+  textClassName = "text-lg",
 }: LogoProps) {
   return (
     <Link href="/" className="flex items-center gap-3 group shrink-0">
@@ -34,7 +37,7 @@ export default function Logo({
       />
       {showText && (
         <span
-          className={`text-brand font-bold text-lg tracking-tight leading-tight${alwaysShowText ? "" : " hidden sm:block"}`}
+          className={`text-brand font-bold ${textClassName} tracking-tight leading-tight${alwaysShowText ? "" : " hidden sm:block"}`}
         >
           <span className="block">Purple</span>
           <span className="block">Heart</span>

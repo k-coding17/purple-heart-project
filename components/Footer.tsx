@@ -35,10 +35,14 @@ export default function Footer() {
   return (
     <footer className="bg-brand-light border-t border-line text-brand-mid">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          <div className="space-y-4">
-            <Logo alwaysShowText imageClassName="h-9 w-auto" />
-            <p className="text-base leading-relaxed">
+        <div className="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] xl:gap-16">
+          <div className="space-y-5">
+            <Logo
+              alwaysShowText
+              imageClassName="h-[88px] w-auto"
+              textClassName="text-2xl"
+            />
+            <p className="max-w-xs text-base leading-relaxed">
               Empowering combat-wounded veterans through woodworking and
               community — since 2016.
             </p>
@@ -62,61 +66,66 @@ export default function Footer() {
             </div>
           </div>
 
-          {linkEntries.map(([heading, links]) => (
-            <div key={heading}>
-              <h3 className="text-brand font-semibold text-base uppercase tracking-wide mb-4">
-                {heading}
-              </h3>
-              <ul className="space-y-2.5">
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-base hover:text-brand hover:underline transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <div>
+            <div className="grid grid-cols-2 gap-x-10 gap-y-10 md:grid-cols-4 xl:grid-cols-[repeat(4,max-content)] xl:justify-between">
+              {linkEntries.map(([heading, links]) => (
+                <div key={heading}>
+                  <h3 className="text-brand font-semibold text-base uppercase tracking-wide mb-4">
+                    {heading}
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="text-base hover:text-brand hover:underline transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
+
+            {/* Badges sit right under the link columns so no empty band opens above them. */}
+            <div className="mt-10 flex flex-wrap items-center gap-4 md:justify-end">
+              <a
+                href="https://app.candid.org/profile/14533139/purple-heart-project-88-2217122"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 transition-opacity hover:opacity-80"
+                aria-label="View Purple Heart Project on Candid (opens in new tab)"
+              >
+                <Image
+                  src="/candid-platinum-2026.png"
+                  alt="Candid Platinum Transparency 2026"
+                  width={225}
+                  height={225}
+                  className="h-36 w-36 object-contain"
+                />
+              </a>
+              <a
+                href="https://www.charitynavigator.org/ein/882217122"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 transition-opacity hover:opacity-80"
+                aria-label="View Purple Heart Project on Charity Navigator (opens in new tab)"
+              >
+                <Image
+                  src="/four-star-rating-2026.png"
+                  alt="Charity Navigator Four-Star Rating"
+                  width={1801}
+                  height={1801}
+                  className="h-36 w-36 object-contain"
+                />
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4 lg:justify-end">
-          <a
-            href="https://app.candid.org/profile/14533139/purple-heart-project-88-2217122"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 transition-opacity hover:opacity-80"
-            aria-label="View Purple Heart Project on Candid (opens in new tab)"
-          >
-            <Image
-              src="/candid-platinum-2026.png"
-              alt="Candid Platinum Transparency 2026"
-              width={225}
-              height={225}
-              className="h-32 w-32 object-contain"
-            />
-          </a>
-          <a
-            href="https://www.charitynavigator.org/ein/882217122"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 transition-opacity hover:opacity-80"
-            aria-label="View Purple Heart Project on Charity Navigator (opens in new tab)"
-          >
-            <Image
-              src="/four-star-rating-2026.png"
-              alt="Charity Navigator Four-Star Rating"
-              width={1801}
-              height={1801}
-              className="h-32 w-32 object-contain"
-            />
-          </a>
-        </div>
-
-        <div className="mt-10 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-brand-mid">
+        <div className="mt-12 border-t border-line pt-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm text-brand-mid">
           <p>
             © {new Date().getFullYear()} Purple Heart Project. All rights
             reserved.
