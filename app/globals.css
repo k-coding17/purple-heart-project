@@ -1,29 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  /*
+   * Purpleheart & Maple — the two woods joined in the logo.
+   * Warm paper backgrounds, navy for dark bands, purpleheart as the accent,
+   * maple for accents on dark backgrounds. Red is reserved for Donate.
+   */
+  --background: #fbf7f0;
   --foreground: #0f172a;
-  /* Navy Honor — WWP pattern: white chrome, navy hero, red Donate */
-  --brand: #0f172a;
-  --brand-dark: #0f2744;
-  --brand-mid: #64748b;
-  --brand-light: #eef2f6;
-  --gold: #c8102e;
-  --gold-dark: #9b112e;
-  --gold-light: #fef2f2;
+
+  /* Neutrals */
+  --paper: #fbf7f0; /* default page background */
+  --brand-light: #f2ebe0; /* sand: alternate section background */
+  --line: #d9cdb8; /* hairlines and card borders on warm backgrounds */
+  --brand: #0f172a; /* ink: headings and primary text */
+  /* Secondary text: darkened for older readers (AAA on paper). */
+  --brand-mid: #3f4b5c;
+  --brand-dark: #0f2744; /* navy: hero and dark bands */
+  /* Soft white for secondary copy on navy and purple bands. */
+  --on-dark-muted: #e8eef6;
+
+  /* Purpleheart */
+  --accent: #86357a; /* links, buttons, icons */
+  --accent-dark: #6a2860; /* hover */
+  --accent-deep: #4a1d45; /* dark purple band */
+  --accent-light: #f5ebf2; /* tint behind icons */
+
+  /* Maple */
+  --maple: #e9b678;
+  --maple-light: #f3c88f;
+
+  /* Donate only */
+  --donate: #c8102e;
+  --donate-dark: #9b112e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-mid: var(--brand-mid);
   --color-brand-light: var(--brand-light);
-  --color-gold: var(--gold);
-  --color-gold-dark: var(--gold-dark);
-  --color-gold-light: var(--gold-light);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-light: var(--accent-light);
+  --color-maple: var(--maple);
+  --color-maple-light: var(--maple-light);
+  --color-donate: var(--donate);
+  --color-donate-dark: var(--donate-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -31,6 +62,31 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* 18px base helps visitors in their 30s and older read body copy. */
+  font-size: 1.125rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+/* Page and section headings are set in the serif; everything else stays sans. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-source-serif), ui-serif, Georgia, serif;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /* Clear keyboard focus for visitors who tab through the page. */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
 /* Sponsor logo marquee — single row, seamless loop */
@@ -54,6 +110,31 @@ body {
   animation-play-state: paused;
 }
 
+/* Veteran stories — slow drift, same loop as the sponsor row */
+@keyframes story-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.story-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: story-marquee 56s linear infinite;
+  will-change: transform;
+}
+
+.story-marquee {
+  overflow: hidden;
+}
+
+.story-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sponsor-marquee-track {
     animation: none;
@@ -73,4 +154,204 @@ body {
   .sponsor-marquee-track > * {
     scroll-snap-align: center;
   }
+
+  .story-marquee {
+    overflow-x: auto;
+  }
+
+  .story-marquee-track {
+    animation: none;
+    justify-content: flex-start;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .story-marquee-track > .story-marquee-duplicate {
+    display: none;
+  }
+
+  .story-marquee-track > * {
+    scroll-snap-align: center;
+  }
+}
+
+/*
+ * Newsletter sign-up (Constant Contact inline form, see components/NewsletterSignup.tsx).
+ * Constant Contact injects its own styles after the page loads, so these rules
+ * use !important to keep the form in the site's navy band design.
+ */
+.ctct-signup .ctct-form-defaults {
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+.ctct-signup .ctct-form-defaults * {
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif !important;
+}
+
+/* The section already has its own heading ("Stay in Contact with PHP"). */
+.ctct-signup .ctct-form-custom > .ctct-form-header,
+.ctct-signup .ctct-form-custom > .ctct-form-text {
+  display: none !important;
+}
+
+/* Email field and Sign up button side by side, consent text below. */
+.ctct-signup form.ctct-form-custom {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0 !important;
+  text-align: left;
+}
+
+/* On phones: field, button, then messages and consent text. */
+.ctct-signup form.ctct-form-custom > .ctct-form-error {
+  order: 1;
+}
+
+.ctct-signup form.ctct-form-custom > #gdpr_text {
+  order: 2;
+}
+
+@media (min-width: 640px) {
+  .ctct-signup form.ctct-form-custom {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ctct-signup form.ctct-form-custom > * {
+    grid-column: 1 / -1;
+  }
+
+  .ctct-signup form.ctct-form-custom > .ctct-form-field {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Lines up with the field even when an error message sits above it. */
+  .ctct-signup form.ctct-form-custom > .ctct-form-button {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+}
+
+.ctct-signup .ctct-form-field {
+  margin: 0 !important;
+}
+
+/* The label stays for screen readers; the field shows a placeholder instead. */
+.ctct-signup label.ctct-form-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+.ctct-signup input.ctct-form-element {
+  height: auto !important;
+  margin: 0 !important;
+  border: 1px solid rgb(255 255 255 / 0.2) !important;
+  border-radius: 0.375rem !important;
+  background-color: white !important;
+  padding: 0.875rem 1rem !important;
+  font-size: 1rem !important;
+  line-height: 1.5rem !important;
+  color: var(--brand) !important;
+}
+
+.ctct-signup input.ctct-form-element::placeholder {
+  color: var(--brand-mid) !important;
+  opacity: 1;
+}
+
+.ctct-signup input.ctct-form-element:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--maple) !important;
+}
+
+.ctct-signup button.ctct-form-button {
+  width: 100% !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0.375rem !important;
+  background-color: var(--maple) !important;
+  padding: 0.875rem 1.5rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5rem !important;
+  color: var(--brand-dark) !important;
+  transition: background-color 150ms;
+}
+
+@media (min-width: 640px) {
+  .ctct-signup button.ctct-form-button {
+    width: auto !important;
+  }
+}
+
+.ctct-signup button.ctct-form-button:hover {
+  background-color: var(--maple-light) !important;
+}
+
+.ctct-signup button.ctct-form-button:focus-visible {
+  outline: 3px solid var(--maple) !important;
+  outline-offset: 3px;
+}
+
+/* Consent text required by Constant Contact. */
+.ctct-signup #gdpr_text {
+  margin: 0 !important;
+}
+
+.ctct-signup p.ctct-gdpr-text,
+.ctct-signup p.ctct-gdpr-text a.ctct-form-footer-link {
+  margin: 0 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  color: var(--on-dark-muted) !important;
+}
+
+/* "Emails are serviced by Constant Contact." link, hidden at the developer's request. */
+.ctct-signup p.ctct-gdpr-text a.ctct-form-footer-link {
+  display: none !important;
+}
+
+.ctct-signup p.ctct-form-footer {
+  margin: 1rem 0 0 !important;
+}
+
+/* Constant Contact's own error styles use red with !important; red is kept for Donate. */
+.ctct-signup div.ctct-form-embed form.ctct-form-custom .ctct-form-errorMessage {
+  margin: 0 0 0.5rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--maple-light) !important;
+}
+
+.ctct-signup div.ctct-form-embed form.ctct-form-custom input.ctct-form-element.is-error {
+  border-color: var(--maple) !important;
+  box-shadow: 0 0 0 2px var(--maple) !important;
+  color: var(--brand) !important;
+}
+
+.ctct-signup .ctct-form-success .ctct-form-header {
+  margin: 0 0 0.5rem !important;
+  font-size: 1.25rem !important;
+  color: var(--maple-light) !important;
+}
+
+.ctct-signup .ctct-form-success .ctct-form-text {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  color: var(--on-dark-muted) !important;
+}
+
+/*
+ * Constant Contact's 2024 "Banner Form" is also active on PHP's account and the
+ * same script would show it on every page. The new site uses only the inline form.
+ */
+body > .ctct-banner-form {
+  display: none !important;
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PageSection from "@/components/PageSection";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -28,60 +30,45 @@ const contactInfo = [
   },
 ];
 
+const fieldLabel = "mb-1.5 block text-base font-medium text-brand";
+const fieldInput =
+  "w-full rounded-md border border-line bg-white px-4 py-3 text-base text-brand placeholder:text-brand-mid focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent";
+const smallLabel =
+  "text-sm font-semibold uppercase tracking-wide text-brand-mid";
+
 export default function ContactPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Contact Us</h1>
-        <p className="mt-4 text-white/70 max-w-xl mx-auto text-lg">
-          Whether you&rsquo;re a veteran, supporter, volunteer, or press — we&rsquo;d love
-          to hear from you.
-        </p>
-      </section>
+      <PageHeader title="Contact Us">
+        Whether you&rsquo;re a veteran, supporter, volunteer, or press —
+        we&rsquo;d love to hear from you.
+      </PageHeader>
 
-      <section className="bg-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-14">
+      <PageSection layout="stack">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
           {/* Contact form */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="mb-6 text-2xl font-semibold tracking-tight text-brand md:text-3xl">
               Send Us a Message
             </h2>
             <form className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
-                  />
+                  <label className={fieldLabel}>First Name</label>
+                  <input type="text" className={fieldInput} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
-                  />
+                  <label className={fieldLabel}>Last Name</label>
+                  <input type="text" className={fieldInput} />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  className="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
-                />
+                <label className={fieldLabel}>Email</label>
+                <input type="email" className={fieldInput} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  I am a…
-                </label>
-                <select className="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent text-gray-700">
+                <label className={fieldLabel}>I am a…</label>
+                <select className={fieldInput}>
                   <option value="">Select one</option>
                   <option>Combat-Wounded Veteran (Scholarship Inquiry)</option>
                   <option>Family Member / Caregiver</option>
@@ -93,18 +80,16 @@ export default function ContactPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Message
-                </label>
+                <label className={fieldLabel}>Message</label>
                 <textarea
                   rows={5}
-                  className="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent resize-none"
+                  className={`${fieldInput} resize-none`}
                   placeholder="How can we help you?"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full rounded-md bg-gold py-3.5 text-white font-semibold hover:bg-gold-dark transition-colors"
+                className="w-full rounded-md bg-accent py-3.5 font-semibold text-white transition-colors hover:bg-accent-dark"
               >
                 Send Message
               </button>
@@ -113,7 +98,7 @@ export default function ContactPage() {
 
           {/* Contact info */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="mb-6 text-2xl font-semibold tracking-tight text-brand md:text-3xl">
               Get in Touch
             </h2>
             <div className="space-y-6">
@@ -121,15 +106,17 @@ export default function ContactPage() {
                 const Icon = item.icon;
                 return (
                   <div key={item.label} className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-brand-light flex items-center justify-center shrink-0">
-                      <Icon className="text-brand w-5 h-5" strokeWidth={1.5} />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-accent-light">
+                      <Icon
+                        aria-hidden="true"
+                        className="h-5 w-5 text-accent"
+                        strokeWidth={1.5}
+                      />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-0.5">
-                        {item.label}
-                      </p>
-                      <p className="font-semibold text-gray-900">{item.value}</p>
-                      <p className="text-sm text-gray-500">{item.sub}</p>
+                      <p className={`mb-0.5 ${smallLabel}`}>{item.label}</p>
+                      <p className="font-semibold text-brand">{item.value}</p>
+                      <p className="text-base text-brand-mid">{item.sub}</p>
                     </div>
                   </div>
                 );
@@ -137,11 +124,9 @@ export default function ContactPage() {
             </div>
 
             {/* Crisis note */}
-            <div className="mt-10 rounded-2xl bg-brand-light border border-neutral-200 p-6">
-              <p className="font-semibold text-brand mb-1">
-                Are You in Crisis?
-              </p>
-              <p className="text-sm text-gray-700 leading-relaxed">
+            <div className="mt-10 rounded-lg border border-line bg-brand-light p-6">
+              <p className="mb-1 font-semibold text-brand">Are You in Crisis?</p>
+              <p className="text-base leading-relaxed text-brand">
                 If you or a veteran you know is in crisis, please call the{" "}
                 <strong>Veterans Crisis Line at 988 (Press 1)</strong> or text{" "}
                 <strong>838255</strong>. Help is available 24/7.
@@ -150,21 +135,19 @@ export default function ContactPage() {
 
             {/* Follow us */}
             <div className="mt-8">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
-                Follow Us
-              </p>
+              <p className={`mb-3 ${smallLabel}`}>Follow Us</p>
               <a
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-brand font-medium text-sm hover:underline"
+                className="inline-flex items-center gap-2 text-base font-semibold text-accent hover:underline"
               >
                 X (Twitter) →
               </a>
             </div>
           </div>
         </div>
-      </section>
+      </PageSection>
     </>
   );
 }

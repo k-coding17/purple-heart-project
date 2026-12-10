@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PageSection from "@/components/PageSection";
 
 export const metadata: Metadata = {
   title: "Upcoming Events",
@@ -36,81 +38,90 @@ const events = [
 ];
 
 const typeColors: Record<string, string> = {
-  Workshop: "bg-brand-light text-brand",
-  "Bench Brigade": "bg-amber-50 text-amber-700",
-  Delivery: "bg-green-50 text-green-700",
+  Workshop: "bg-accent-light text-accent",
+  "Bench Brigade": "bg-maple/30 text-brand",
+  Delivery: "bg-brand-dark/10 text-brand-dark",
 };
 
 export default function EventsPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Upcoming Events</h1>
-        <p className="mt-4 text-white/70 max-w-xl mx-auto text-lg">
-          Workshops, build days, bench deliveries, and community gatherings.
-        </p>
-      </section>
+      <PageHeader title="Upcoming Events">
+        Workshops, build days, bench deliveries, and community gatherings.
+      </PageHeader>
 
       {/* Events list */}
-      <section className="bg-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl space-y-6">
-          {events.map((event) => (
-            <div
-              key={event.title}
-              className="border border-gray-100 rounded-2xl p-7 hover:shadow-md transition-shadow"
-            >
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span
-                  className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                    typeColors[event.type] ?? "bg-gray-100 text-gray-600"
-                  }`}
-                >
-                  {event.type}
-                </span>
-                <div className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <Calendar size={12} />
-                  {event.date}
+      <PageSection layout="stack">
+        {events.length > 0 && (
+          <ul className="border-b border-line">
+            {events.map((event) => (
+              <li
+                key={event.title}
+                className="grid gap-4 border-t border-line py-8 md:grid-cols-[1fr_2fr] md:gap-16"
+              >
+                <div className="space-y-2 text-base text-brand-mid">
+                  <p className="flex items-center gap-2 font-semibold text-brand">
+                    <Calendar
+                      aria-hidden="true"
+                      size={14}
+                      className="text-accent"
+                    />
+                    {event.date}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <MapPin
+                      aria-hidden="true"
+                      size={14}
+                      className="text-accent"
+                    />
+                    {event.location}
+                  </p>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <MapPin size={12} />
-                  {event.location}
+                <div>
+                  <span
+                    className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      typeColors[event.type] ?? "bg-brand-light text-brand-mid"
+                    }`}
+                  >
+                    {event.type}
+                  </span>
+                  <h2 className="mt-3 text-2xl font-semibold tracking-tight text-brand">
+                    {event.title}
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-brand-mid">
+                    {event.description}
+                  </p>
                 </div>
-              </div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">
-                {event.title}
-              </h2>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {event.description}
-              </p>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
+        )}
 
-          {events.length === 0 && (
-            <div className="text-center py-16 text-gray-400">
-              <Calendar size={40} className="mx-auto mb-4 opacity-30" />
-              <p>No upcoming events at this time. Check back soon.</p>
-            </div>
-          )}
-        </div>
-      </section>
+        {events.length === 0 && (
+          <div className="py-16 text-center text-brand-mid">
+            <Calendar
+              aria-hidden="true"
+              size={40}
+              className="mx-auto mb-4 opacity-30"
+            />
+            <p>No upcoming events at this time. Check back soon.</p>
+          </div>
+        )}
+      </PageSection>
 
       {/* Stay updated CTA */}
-      <section className="bg-brand-light border-t border-neutral-200 py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-2xl font-bold text-brand">
-          Stay Updated
-        </h2>
-        <p className="mt-3 text-brand-mid max-w-md mx-auto">
-          Want to be notified of future workshops, build days, and events?
-          Reach out and we&rsquo;ll add you to our mailing list.
+      <PageSection title="Stay Updated" tone="sand">
+        <p className="max-w-md leading-relaxed text-brand-mid">
+          Want to be notified of future workshops, build days, and events? Reach
+          out and we&rsquo;ll add you to our mailing list.
         </p>
         <Link
           href="/contact"
-          className="mt-6 inline-flex items-center gap-2 rounded-md bg-gold px-8 py-3 text-white font-semibold hover:bg-gold-dark transition-colors"
+          className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-dark"
         >
-          Contact Us <ArrowRight size={16} />
+          Contact Us <ArrowRight aria-hidden="true" size={16} />
         </Link>
-      </section>
+      </PageSection>
     </>
   );
 }

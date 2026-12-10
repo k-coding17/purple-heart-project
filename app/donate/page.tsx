@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Heart, RefreshCw, Megaphone } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PageSection from "@/components/PageSection";
 
 export const metadata: Metadata = {
   title: "Ways to Donate",
@@ -16,7 +17,6 @@ const givingOptions = [
       "A one-time gift of any amount directly funds scholarships, hand tools, materials, and programs for combat-wounded veterans.",
     cta: "Donate Now",
     href: "#one-time",
-    highlight: true,
   },
   {
     icon: RefreshCw,
@@ -26,7 +26,6 @@ const givingOptions = [
       "Become a sustaining supporter. Monthly gifts provide reliable, ongoing funding that lets us plan programs and serve more veterans.",
     cta: "Give Monthly",
     href: "#monthly",
-    highlight: false,
   },
   {
     icon: Megaphone,
@@ -36,7 +35,6 @@ const givingOptions = [
       "Share the PHP story on social media, forward our emails, or hand out flyers. Awareness helps us reach the veterans who need us.",
     cta: "Download Flyers",
     href: "/about#flyers",
-    highlight: false,
   },
 ];
 
@@ -45,31 +43,27 @@ const amounts = [25, 50, 100, 250, 500, 1000];
 export default function DonatePage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Ways to Donate</h1>
-        <p className="mt-4 text-white/70 max-w-xl mx-auto text-lg">
-          Your support gives combat-wounded veterans access to the peace and joy
-          of hand tool woodworking.
-        </p>
-      </section>
+      <PageHeader title="Ways to Donate">
+        Your support gives combat-wounded veterans access to the peace and joy
+        of hand tool woodworking.
+      </PageHeader>
 
       {/* Quick donate widget */}
-      <section id="one-time" className="bg-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-lg text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+      <PageSection id="one-time" layout="stack">
+        <div className="mx-auto max-w-lg rounded-lg border border-line bg-white p-5 text-center sm:p-8 md:p-10">
+          <h2 className="text-2xl font-semibold tracking-tight text-brand md:text-3xl">
             Make a Donation
           </h2>
-          <p className="text-gray-500 mb-8 text-sm">
+          <p className="mt-2 text-base text-brand-mid">
             Purple Heart Project is a 501(c)(3) nonprofit. Your gift is
             tax-deductible.
           </p>
 
-          <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 min-[360px]:grid-cols-3">
             {amounts.map((amount) => (
               <button
                 key={amount}
-                className="rounded-xl border-2 border-gray-200 py-3 font-semibold text-gray-700 hover:border-brand hover:text-brand transition-colors focus:outline-none focus:ring-2 focus:ring-brand"
+                className="rounded-md border border-line py-3 font-semibold text-brand transition-colors hover:border-accent hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 ${amount}
               </button>
@@ -78,64 +72,51 @@ export default function DonatePage() {
           <input
             type="number"
             placeholder="Or enter a custom amount"
-            className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-brand mb-6 text-center"
+            aria-label="Or enter a custom amount"
+            className="mt-6 w-full min-w-0 rounded-md border border-line px-3 py-3.5 text-center text-base text-brand placeholder:text-brand-mid focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent"
           />
-          <button className="w-full rounded-md bg-gold py-3.5 text-white font-bold text-lg hover:bg-gold-dark transition-colors shadow-md">
+          <button className="mt-6 w-full rounded-md bg-donate py-3.5 text-lg font-bold text-white transition-colors hover:bg-donate-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-donate">
             Donate Now
           </button>
-          <p className="mt-4 text-xs text-gray-400">
+          <p className="mt-4 text-sm text-brand-mid">
             Secure payment processing. You will receive a receipt via email.
           </p>
         </div>
-      </section>
+      </PageSection>
 
       {/* Other ways to give */}
-      <section className="bg-brand-light py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
-            More Ways to Help
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {givingOptions.map((option) => {
-              const Icon = option.icon;
-              return (
-                <div
-                  key={option.title}
-                  id={"id" in option ? option.id : undefined}
-                  className={`rounded-2xl p-7 ${
-                    option.highlight ? "bg-gold text-white" : "bg-white shadow-sm"
-                  }`}
+      <PageSection title="More Ways to Help" layout="stack" tone="sand">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {givingOptions.map((option) => {
+            const Icon = option.icon;
+            return (
+              <div
+                key={option.title}
+                id={"id" in option ? option.id : undefined}
+                className="flex scroll-mt-24 flex-col rounded-lg border border-line bg-white p-6 sm:p-8"
+              >
+                <Icon
+                  aria-hidden="true"
+                  className="mb-5 h-8 w-8 text-accent"
+                  strokeWidth={1.5}
+                />
+                <h3 className="mb-2 text-lg font-semibold text-brand">
+                  {option.title}
+                </h3>
+                <p className="mb-6 text-base leading-relaxed text-brand-mid">
+                  {option.description}
+                </p>
+                <a
+                  href={option.href}
+                  className="mt-auto self-start text-base font-semibold text-accent underline underline-offset-4 transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
-                  <Icon
-                    className={`w-8 h-8 mb-4 ${option.highlight ? "text-gold" : "text-brand"}`}
-                    strokeWidth={1.5}
-                  />
-                  <h3
-                    className={`text-lg font-semibold mb-2 ${option.highlight ? "text-white" : "text-gray-900"}`}
-                  >
-                    {option.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed mb-5 ${option.highlight ? "text-brand-mid" : "text-gray-600"}`}
-                  >
-                    {option.description}
-                  </p>
-                  <a
-                    href={option.href}
-                    className={`text-sm font-semibold underline underline-offset-2 ${
-                      option.highlight
-                        ? "text-gold hover:text-amber-300"
-                        : "text-brand hover:text-brand-dark"
-                    } transition-colors`}
-                  >
-                    {option.cta} →
-                  </a>
-                </div>
-              );
-            })}
-          </div>
+                  {option.cta} →
+                </a>
+              </div>
+            );
+          })}
         </div>
-      </section>
+      </PageSection>
     </>
   );
 }

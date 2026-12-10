@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, UserRound } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PageSection from "@/components/PageSection";
 
 export const metadata: Metadata = {
   title: "Governance",
@@ -30,95 +32,82 @@ const documents = [
   "Annual Report",
 ];
 
+const personCard =
+  "flex items-center gap-4 rounded-lg border border-line bg-white p-5 text-left sm:block sm:p-6 sm:text-center";
+
+function PersonPlaceholder() {
+  return (
+    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-accent-light sm:mx-auto sm:mb-4">
+      <UserRound aria-hidden="true" className="h-7 w-7 text-accent" strokeWidth={1.5} />
+    </div>
+  );
+}
+
 export default function GovernancePage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Governance</h1>
-        <p className="mt-4 text-white/70 max-w-xl mx-auto text-lg">
-          The people and principles that guide the Purple Heart Project.
-        </p>
-      </section>
+      <PageHeader title="Governance">
+        The people and principles that guide the Purple Heart Project.
+      </PageHeader>
 
-      {/* Board of Directors */}
-      <section
-        id="board"
-        className="bg-white py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16"
-      >
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10">
-            Board of Directors
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {boardMembers.map((member, i) => (
-              <div
-                key={i}
-                className="bg-brand-light rounded-2xl p-6 text-center"
-              >
-                <div className="w-16 h-16 rounded-md bg-gold/20 mx-auto mb-4" />
-                <p className="font-semibold text-gray-900">{member.name}</p>
-                <p className="text-sm text-brand mt-1">{member.title}</p>
+      <PageSection id="board" title="Board of Directors" layout="stack">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-5">
+          {boardMembers.map((member, i) => (
+            <div key={i} className={personCard}>
+              <PersonPlaceholder />
+              <div className="min-w-0">
+                <p className="font-semibold text-brand">{member.name}</p>
+                <p className="mt-1 text-base text-accent">{member.title}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </PageSection>
 
-      {/* Key Volunteers */}
-      <section
+      <PageSection
         id="volunteers"
-        className="bg-brand-light py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16"
+        title="Key Volunteers"
+        layout="stack"
+        tone="sand"
       >
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10">
-            Key Volunteers
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {keyVolunteers.map((v, i) => (
-              <div key={i} className="bg-white rounded-2xl p-6 text-center shadow-sm">
-                <div className="w-14 h-14 rounded-md bg-gold-light mx-auto mb-4" />
-                <p className="font-semibold text-gray-900">{v.name}</p>
-                <p className="text-sm text-gray-500 mt-1">{v.role}</p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          {keyVolunteers.map((v, i) => (
+            <div key={i} className={personCard}>
+              <PersonPlaceholder />
+              <div className="min-w-0">
+                <p className="font-semibold text-brand">{v.name}</p>
+                <p className="mt-1 text-base text-brand-mid">{v.role}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </PageSection>
 
-      {/* Governing Documents */}
-      <section
-        id="documents"
-        className="bg-white py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16"
-      >
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Governing Documents
-          </h2>
-          <p className="text-gray-600 mb-8 leading-relaxed">
-            The Purple Heart Project is committed to transparency and
-            accountability. Our governing documents are available for public
-            review.
-          </p>
-          <div className="space-y-3">
-            {documents.map((doc) => (
-              <a
-                key={doc}
-                href="#"
-                className="flex items-center justify-between border border-gray-200 rounded-xl px-5 py-4 hover:border-brand hover:bg-brand-light transition-colors group"
-              >
-                <span className="font-medium text-gray-800 group-hover:text-brand">
-                  {doc}
-                </span>
-                <ExternalLink
-                  size={15}
-                  className="text-gray-400 group-hover:text-brand"
-                />
-              </a>
-            ))}
-          </div>
+      <PageSection id="documents" title="Governing Documents">
+        <p className="mb-8 leading-relaxed text-brand-mid">
+          The Purple Heart Project is committed to transparency and
+          accountability. Our governing documents are available for public
+          review.
+        </p>
+        <div className="space-y-3">
+          {documents.map((doc) => (
+            <a
+              key={doc}
+              href="#"
+              className="group flex items-center justify-between gap-4 rounded-lg border border-line bg-white px-5 py-4 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              <span className="font-medium text-brand group-hover:text-accent">
+                {doc}
+              </span>
+              <ExternalLink
+                aria-hidden="true"
+                size={15}
+                className="shrink-0 text-brand-mid group-hover:text-accent"
+              />
+            </a>
+          ))}
         </div>
-      </section>
+      </PageSection>
     </>
   );
 }

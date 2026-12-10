@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { ImageIcon, UserRound } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PageSection from "@/components/PageSection";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -10,83 +13,65 @@ const deliveryYears = ["2025", "2024", "2023"];
 
 const placeholderTiles = Array.from({ length: 6 }, (_, i) => i + 1);
 
+/** Empty photo slot, shared by the wall and the delivery grids. */
+const placeholderTile =
+  "flex items-center justify-center rounded-lg border border-line bg-white text-center";
+
 export default function GalleryPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Gallery</h1>
-        <p className="mt-4 text-white/70 max-w-xl mx-auto text-lg">
-          Honoring our warriors and celebrating the community that supports
-          them.
-        </p>
-      </section>
+      <PageHeader title="Gallery">
+        Honoring our warriors and celebrating the community that supports them.
+      </PageHeader>
 
-      {/* Wall of Heroes */}
-      <section
+      <PageSection
         id="wall-of-heroes"
-        className="bg-white py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16"
+        title="Wall of Heroes"
+        intro="The Purple Heart Project honors the combat-wounded veterans we serve. This wall is dedicated to their service, their sacrifice, and their resilience."
+        layout="stack"
       >
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-3xl font-bold text-gray-900 mb-3">
-            Wall of Heroes
-          </h2>
-          <p className="text-gray-600 mb-10 max-w-2xl">
-            The Purple Heart Project honors the combat-wounded veterans we serve.
-            This wall is dedicated to their service, their sacrifice, and their
-            resilience.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {placeholderTiles.map((i) => (
+            <div key={i} className={`aspect-square flex-col p-3 ${placeholderTile}`}>
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-md bg-accent-light">
+                <UserRound aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
+              </div>
+              <p className="text-sm font-medium text-brand">Veteran Name</p>
+              <p className="text-sm text-brand-mid">Branch • Year</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-base text-brand-mid">
+          Photos and stories will be displayed here. Contact us to add a veteran
+          to the Wall of Heroes.
+        </p>
+      </PageSection>
+
+      {/* Bench Delivery sections by year */}
+      {deliveryYears.map((year, index) => (
+        <PageSection
+          key={year}
+          id={year}
+          title={`${year} Bench Delivery Pictures`}
+          intro={`Moments from the ${year} bench delivery season — veterans receiving their hand-crafted benches from the Bench Brigade.`}
+          layout="stack"
+          tone={index % 2 === 0 ? "sand" : "paper"}
+        >
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
             {placeholderTiles.map((i) => (
-              <div
-                key={i}
-                className="aspect-square bg-brand-light rounded-xl flex flex-col items-center justify-center text-center p-3 hover:shadow-md transition-shadow cursor-pointer"
-              >
-                <div className="w-12 h-12 rounded-md bg-gold/20 mb-2" />
-                <p className="text-xs font-medium text-gray-700">Veteran Name</p>
-                <p className="text-xs text-gray-400">Branch • Year</p>
+              <div key={i} className={`aspect-video px-1 ${placeholderTile}`}>
+                <div>
+                  <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-md bg-accent-light sm:mb-3 sm:h-12 sm:w-12">
+                    <ImageIcon aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
+                  </div>
+                  <p className="text-sm text-brand-mid">
+                    {year} Delivery Photo {i}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-          <p className="mt-8 text-sm text-gray-400 text-center">
-            Photos and stories will be displayed here. Contact us to add a
-            veteran to the Wall of Heroes.
-          </p>
-        </div>
-      </section>
-
-      {/* Bench Delivery sections by year */}
-      {deliveryYears.map((year) => (
-        <section
-          key={year}
-          id={year}
-          className="py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16 odd:bg-brand-light even:bg-white"
-        >
-          <div className="mx-auto max-w-7xl">
-            <h2 className="text-3xl font-bold text-gray-900 mb-3">
-              {year} Bench Delivery Pictures
-            </h2>
-            <p className="text-gray-600 mb-10 max-w-2xl">
-              Moments from the {year} bench delivery season — veterans receiving
-              their hand-crafted benches from the Bench Brigade.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {placeholderTiles.map((i) => (
-                <div
-                  key={i}
-                  className="aspect-video bg-brand-light rounded-2xl flex items-center justify-center text-brand-mid hover:shadow-md transition-shadow cursor-pointer"
-                >
-                  <div className="text-center">
-                    <div className="w-10 h-10 rounded-md bg-gold/20 mx-auto mb-2" />
-                    <p className="text-xs text-gray-400">
-                      {year} Delivery Photo {i}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        </PageSection>
       ))}
     </>
   );
